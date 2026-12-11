@@ -1,0 +1,21 @@
+name: probe
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    steps:
+      - run: |
+          sw_vers
+          xcodebuild -version || true
+          ls /Applications | grep -i xcode || true
+          sysctl -n hw.ncpu
+          sysctl -n hw.memsize
+          df -h /
+          python3 --version
+          arch
